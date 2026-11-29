@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>苏州 → 海南摩旅路书</title>
+  <title>苏州 → 海南摩旅路书（环岛旅游公路终版）</title>
   <style>
     /* =====================================================================
-     * 1. 设计令牌（纯内置 CSS，100% 离线可用，暖米白纸感 + 森林绿/海湾青配色）
+     * 1. 设计令牌（100% 纯内置离线 CSS，暖米白纸感 + 森林绿 / 海湾青双主题）
      * ===================================================================== */
     :root {
       --bg-page: #F6F7F3;
@@ -23,30 +23,20 @@
       /* 主品牌色：森林绿 + 嫩芽绿 */
       --accent: #245C3C;
       --accent-dark: #173F28;
-      --accent-mid: #4E8F52;
+      --accent-mid: #63A355;
       --accent-soft: #EDF6EA;
       --accent-border: #C9E2C4;
       --hero-bg: linear-gradient(135deg, #132C1E 0%, #1E4A31 55%, #2D6A46 100%);
 
-      /* 状态色 */
+      /* 强度与状态色 */
       --easy: #059669;
-      --easy-bg: #ECFDF5;
-      --easy-text: #047857;
       --med: #2563EB;
-      --med-bg: #EFF6FF;
-      --med-text: #1D4ED8;
       --hard: #EA580C;
-      --hard-bg: #FFF7ED;
-      --hard-text: #C2410C;
-
       --danger: #DC2626;
       --danger-bg: #FEF2F2;
-      --danger-border: #FECACA;
       --warn-bg: #FFFBEB;
-      --warn-border: #FDE68A;
       --warn-text: #92400E;
       --info-bg: #EFF6FF;
-      --info-border: #BFDBFE;
       --info-text: #1E40AF;
 
       --radius-sm: 10px;
@@ -56,6 +46,7 @@
       --shadow-md: 0 10px 28px rgba(28, 34, 30, 0.09);
     }
 
+    /* 切换到 Tab 2（海南环岛）时的海湾青主题 */
     body[data-theme="tab2"] {
       --accent: #0E7490;
       --accent-dark: #0A4F63;
@@ -81,7 +72,7 @@
       color: var(--ink);
       line-height: 1.6;
       overflow-x: hidden;
-      padding-bottom: 76px;
+      padding-bottom: 78px;
     }
 
     .container {
@@ -92,7 +83,7 @@
     }
 
     /* =====================================================================
-     * 2. 全局顶部工具条
+     * 2. 全局顶部吸顶工具条
      * ===================================================================== */
     .global-topbar {
       background: rgba(255, 255, 255, 0.94);
@@ -179,7 +170,7 @@
     }
 
     .btn-sm {
-      padding: 5px 10px;
+      padding: 6px 10px;
       font-size: 12px;
       border-radius: 8px;
     }
@@ -247,12 +238,6 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
       color: #F3FAF1;
-    }
-
-    .hero-tag-macau {
-      background: rgba(59, 130, 246, 0.28);
-      border-color: rgba(147, 197, 253, 0.45);
-      color: #DBEAFE;
     }
 
     .hero-title {
@@ -358,7 +343,7 @@
     }
 
     /* =====================================================================
-     * 4. 参数设置卡片（车型/油耗/日期均不写死 + 中线雨林待定开关）
+     * 4. 参数设置卡片（可折叠 + 中线雨林拓展独立开关）
      * ===================================================================== */
     .config-section {
       padding-bottom: 12px;
@@ -470,7 +455,7 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    /* 中线雨林拓展（待定）开关横条 */
+    /* 中线雨林拓展开关横条 */
     .midline-bar {
       display: flex;
       flex-wrap: wrap;
@@ -555,7 +540,7 @@
     }
 
     /* =====================================================================
-     * 5. 吸顶 4-Tab 导航栏
+     * 5. 吸顶 3-Tab 导航栏
      * ===================================================================== */
     .tabs-sticky {
       position: sticky;
@@ -970,8 +955,57 @@
       font-weight: 600;
     }
 
-    .guide-panel-full {
-      grid-column: span 2;
+    /* 环岛旅游公路可点击高德打卡点卡片 */
+    .poi-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .poi-box-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .poi-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .poi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .poi-chip:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .poi-chip-num {
+      font-size: 10.5px;
+      opacity: 0.72;
+      font-weight: 800;
     }
 
     .day-submeta {
@@ -1086,7 +1120,7 @@
     }
 
     /* =====================================================================
-     * 8. Tab 3 实用攻略、港口一键拨打与 16 项装备清单
+     * 8. Tab 3 实用攻略、港口一键拨打与 19 项装备清单
      * ===================================================================== */
     .guide-grid {
       display: grid;
@@ -1234,77 +1268,8 @@
     }
 
     /* =====================================================================
-     * 9. Tab 4 分类记账本与 JSON 备份
+     * 9. JSON 备份操作栏
      * ===================================================================== */
-    .exp-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .exp-cat-card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 6px;
-      text-align: center;
-    }
-
-    .exp-cat-name {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .exp-cat-val {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
-
-    .exp-form {
-      display: grid;
-      grid-template-columns: 145px 115px 1fr 110px;
-      gap: 8px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .exp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      text-align: left;
-    }
-
-    .exp-table th {
-      background: var(--bg-soft);
-      color: var(--muted);
-      font-weight: 700;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .exp-table td {
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .exp-table tr:last-child td {
-      border-bottom: none;
-    }
-
     .backup-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1400,7 +1365,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(28, 34, 30, 0.7);
+      background: rgba(28, 34, 30, 0.72);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -1496,9 +1461,6 @@
       .gear-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .exp-summary-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
       .tabs-bar {
         grid-template-columns: repeat(3, 1fr);
         gap: 6px;
@@ -1512,19 +1474,12 @@
     }
 
     @media (max-width: 640px) {
-      .guide-panel-full {
-        grid-column: span 1;
-      }
       .global-kpi-grid,
       .config-grid,
       .guide-grid,
       .hotline-grid,
-      .gear-grid,
-      .exp-form {
+      .gear-grid {
         grid-template-columns: 1fr;
-      }
-      .exp-summary-grid {
-        grid-template-columns: repeat(2, 1fr);
       }
       .brand-sub,
       .hide-sm,
@@ -1589,9 +1544,12 @@
         padding-bottom: 5px;
         margin: 10px 0 12px;
       }
-      .day-card.is-collapsed .day-body,
-      .is-collapsed-box .card-body {
+      /* 行程卡展开为纵向 flex，参数设置栏展开为块级 block，防止打印错排 */
+      .day-card.is-collapsed .day-body {
         display: flex !important;
+      }
+      .is-collapsed-box .card-body {
+        display: block !important;
       }
       .svg-box .route-svg {
         min-width: 0 !important;
@@ -1605,7 +1563,7 @@
 </head>
 <body data-theme="tab1">
 
-  <!-- ==================== 顶部工具条 ==================== -->
+  <!-- ==================== 顶部吸顶工具条 ==================== -->
   <header class="global-topbar no-print" id="globalTopbar">
     <div class="container topbar-inner">
       <div class="brand">
@@ -1632,7 +1590,7 @@
     </div>
   </header>
 
-  <!-- ==================== 1. Hero 概览 ==================== -->
+  <!-- ==================== 1. 顶部 Hero 仪表盘 ==================== -->
   <section class="hero-section">
     <div class="container">
       <div class="hero-card">
@@ -1640,12 +1598,12 @@
           <div class="hero-top-row">
             <div>
               <div class="hero-badges">
-                <span class="hero-tag" id="heroBikeBadge">150踏板</span>
+                <span class="hero-tag" id="heroBikeBadge">150踏板 · 2.4L/100km</span>
                 <span class="hero-tag">全程非高速 · 合法避禁摩</span>
                 <span class="hero-tag">海口秀英托运 · 轻装飞回</span>
               </div>
               <h1 class="hero-title">苏州 → 海南摩旅路书</h1>
-              <p class="hero-subtitle" id="heroSubText">苏州 → 浙闽沿海 → 北绕珠三角 → 阳江海陵岛 → 海南逆时针环岛 · 100% 离线可用</p>
+              <p class="hero-subtitle">苏州 → 浙闽沿海 → 北绕珠三角 → 阳江海陵岛 → 海南环岛旅游公路（31个打卡点）· 100% 离线可用</p>
             </div>
             <div class="hero-date-pill" id="heroDateRange">📅 2026-12-01 → 12-22（22天）</div>
           </div>
@@ -1654,16 +1612,16 @@
             <div class="kpi-card">
               <div class="kpi-label">总周期规划</div>
               <div class="kpi-val" id="heroTotalDays">22 天</div>
-              <div class="kpi-note" id="heroDaysBreak">13天南下直抵海口 + 9天海南环岛</div>
+              <div class="kpi-note" id="heroDaysBreak">13天南下直抵海口 + 9天环岛旅游公路</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">总参考里程（非高速）</div>
-              <div class="kpi-val" id="heroTotalKm">3,814 km</div>
-              <div class="kpi-note" id="heroSegKmNote">南下 2,719 · 海南 1,095</div>
+              <div class="kpi-val" id="heroTotalKm">3,830 km</div>
+              <div class="kpi-note" id="heroSegKmNote">南下 2,773 · 海南 1,057</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label">预估全程油费</div>
-              <div class="kpi-val" id="heroFuelVal">¥696</div>
+              <div class="kpi-val" id="heroFuelVal">¥699</div>
               <div class="kpi-note" id="heroFuelNote">按 2.4L/100km · ¥7.6/L 估算</div>
             </div>
             <div class="kpi-card">
@@ -1677,7 +1635,7 @@
             <div class="progress-top">
               <span><strong>全程执行进度</strong>（自动保存本地，支持 JSON 一键备份恢复）</span>
               <div class="progress-nums">
-                <span>已完成里程：<strong id="globalDoneKm">0</strong> / <span id="globalTotalKmInline">3,814</span> km</span>
+                <span>已完成里程：<strong id="globalDoneKm">0</strong> / <span id="globalTotalKmInline">3,830</span> km</span>
                 <span class="progress-pct" id="globalPctText">0%</span>
               </div>
             </div>
@@ -1690,14 +1648,14 @@
     </div>
   </section>
 
-  <!-- ==================== 2. 可编辑参数栏（不写死）+ 中线雨林待定开关 ==================== -->
+  <!-- ==================== 2. 可折叠参数设置卡片 + 中线雨林拓展开关 ==================== -->
   <section class="config-section">
     <div class="container">
       <div class="surface-card" id="configCard">
         <div class="card-head">
           <div>
-            <h2 class="section-title"><span class="title-bar"></span>出发日期、车型油耗与可选路线设置（随时手改）</h2>
-            <p class="section-desc">修改出发日期自动推算全页公历与周末；车型、油耗、油价均不写死，实时更新每日参考油费</p>
+            <h2 class="section-title"><span class="title-bar"></span>出发日期、车型油耗与可选路线设置</h2>
+            <p class="section-desc">修改出发日期自动推算全页公历与周末；车型、油耗、油价实时联动每日参考油费</p>
           </div>
           <button type="button" id="toggleConfigBtn" class="btn btn-sm no-print">
             <span id="configBtnIcon">▲</span>
@@ -1728,12 +1686,12 @@
           <div class="midline-bar" id="midlineBar">
             <div>
               <strong id="midlineBarTitle">🌴 可选拓展：海南中线五指山雨林（+2天 / ~305 km）— 当前：待定（暂不计入）</strong>
-              <p>若早早决定走中线，推荐在 H3 崖州或 H5 万宁直接北切五指山→琼中→屯昌回海口（省 100+ km 回头路）；若环岛结束回海口后临时起意，也可开启此开关按 M1–M2 往返雨林。</p>
+              <p>若途中已决定走中线，推荐在 H3 崖州或 H5 万宁直接北切五指山→琼中→屯昌回海口（省 100+ km 回头路）；若环岛回海口后临时起意，开启此开关即可在 H8 与 H9 间插入 M1–M2。</p>
             </div>
             <label class="switch-wrap">
               <input type="checkbox" id="cfgIncludeMidline" class="switch-input">
               <span class="switch-track"></span>
-              <span id="midlineSwitchText">开启中线（24天）</span>
+              <span id="midlineSwitchText">暂不走中线</span>
             </label>
           </div>
         </div>
@@ -1741,22 +1699,22 @@
     </div>
   </section>
 
-  <!-- ==================== 3. 三个吸顶 Tab 导航 ==================== -->
+  <!-- ==================== 3. 吸顶 3-Tab 导航栏 ==================== -->
   <nav class="tabs-sticky no-print" aria-label="路书分段导航">
     <div class="container">
       <div class="tabs-bar" role="tablist">
         <button type="button" class="tab-btn is-active" id="tabBtn-tab1" data-tab="tab1" role="tab" aria-selected="true">
           <div class="tab-btn-main">
             <span class="tab-btn-title">① 苏州 → 海口</span>
-            <span class="tab-btn-sub">13天 · 零绕路直抵海口</span>
+            <span class="tab-btn-sub">13天 · 实测 2,773 km</span>
           </div>
           <span class="tab-badge" id="tabBadge-tab1">0/13</span>
         </button>
 
         <button type="button" class="tab-btn" id="tabBtn-tab2" data-tab="tab2" role="tab" aria-selected="false">
           <div class="tab-btn-main">
-            <span class="tab-btn-title">② 海南环岛</span>
-            <span class="tab-btn-sub" id="tab2BtnSub">9天逆时针 · 秀英托运</span>
+            <span class="tab-btn-title">② 海南环岛旅游公路</span>
+            <span class="tab-btn-sub" id="tab2BtnSub">9天逆时针 · 31个打卡点</span>
           </div>
           <span class="tab-badge" id="tabBadge-tab2">0/9</span>
         </button>
@@ -1768,8 +1726,6 @@
           </div>
           <span class="tab-badge" id="tabBadge-tab3">0/19</span>
         </button>
-
-
       </div>
     </div>
   </nav>
@@ -1777,7 +1733,7 @@
   <!-- ==================== 主内容区 ==================== -->
   <main class="container">
 
-    <!-- ==================== TAB 1：苏州 → 海口 (13天) ==================== -->
+    <!-- ==================== TAB 1：苏州 → 海口 (13天 · 实测 2,773 km) ==================== -->
     <section id="panel-tab1" class="tab-panel is-active" role="tabpanel">
       <h2 class="print-tab-heading">第一段：苏州 → 浙闽沿海 → 北绕珠三角 → 阳江海陵岛 → 海口（D1–D13）</h2>
 
@@ -1785,14 +1741,15 @@
         <div class="card-head">
           <div>
             <h2 class="section-title"><span class="title-bar"></span>第一段路线图｜苏州 → 浙闽沿海 → 北绕珠三角 → 海陵岛 → 海口</h2>
-            <p class="section-desc">点击地图放大并支持缩放查看；砍掉梅州与澳门绕行，全线合法北绕广佛直下粤西登岛</p>
+            <p class="section-desc">点击地图全屏缩放查看；已修正 D8–D11 实测里程，D9 落脚英德市区、次日上午轻骑英西峰林</p>
           </div>
-          <span class="meta-pill meta-pill-fuel" id="tab1KmBadge">2,719 km · 13 天</span>
+          <span class="meta-pill meta-pill-fuel" id="tab1KmBadge">2,773 km · 13 天</span>
         </div>
         <div class="card-body">
           <div class="svg-box" data-zoom-title="第一段路线图｜苏州 → 海陵岛 → 海口">
             <svg id="svg-tab1" class="route-svg" viewBox="0 0 800 540" role="img" aria-label="第一段苏州经海陵岛到海口路线示意图">
               <rect width="800" height="540" fill="#F8FAF7" />
+              <!-- 浅网格参考线 -->
               <g stroke="#E5EBE2" stroke-width="1" stroke-dasharray="4 4">
                 <line x1="0" y1="135" x2="800" y2="135" />
                 <line x1="0" y1="270" x2="800" y2="270" />
@@ -1812,12 +1769,12 @@
               <circle cx="47" cy="102" r="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="2 2" />
               <text x="70" y="106" font-size="11.5" fill="#991B1B">珠三角连片禁摩区（严格北绕）</text>
 
-              <!-- 珠三角红虚线禁摩区 -->
+              <!-- 珠三角红虚线禁摩椭圆 -->
               <ellipse cx="386" cy="392" rx="68" ry="34" fill="#FEE2E2" fill-opacity="0.82" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5 4" />
               <text x="386" y="388" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991B1B">广州/深莞/佛山</text>
               <text x="386" y="404" text-anchor="middle" font-size="10.5" fill="#B91C1C">全域禁摩 · 跨江断头</text>
 
-              <!-- 主骑行绿线（潮州直奔河源，肇庆直下阳江海陵岛，零绕路） -->
+              <!-- 主骑行森林绿轨迹 -->
               <path d="M 675 48
                        Q 685 84 665 114
                        Q 655 146 645 174
@@ -1833,10 +1790,10 @@
                        L 110 484"
                     fill="none" stroke="#245C3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 
-              <!-- 琼州海峡轮渡蓝虚线 -->
+              <!-- 琼州海峡轮渡蓝色虚线 -->
               <path d="M 110 484 L 110 518" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="4 3" />
 
-              <!-- 城市节点 -->
+              <!-- 沿途节点与避让标签 -->
               <circle cx="675" cy="48" r="6.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="2" />
               <text x="660" y="53" text-anchor="end" font-size="13" font-weight="800" fill="#1C221E">起点 苏州</text>
 
@@ -1858,12 +1815,13 @@
               <circle cx="466" cy="370" r="5.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="1.8" />
               <text x="480" y="384" font-size="11.5" font-weight="700" fill="#1C221E">D7 潮州(牛肉火锅)</text>
 
+              <!-- D8 与 D9 水平与垂直错开，彻底零重叠 -->
               <circle cx="376" cy="314" r="5.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="1.8" />
-              <text x="382" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245C3C">D8 河源(万绿湖 · 直切不绕梅州)</text>
+              <text x="404" y="298" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245C3C">D8 河源(万绿湖)</text>
 
               <circle cx="290" cy="298" r="5.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="1.8" />
-              <text x="278" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245C3C">D9 英德·英西峰林</text>
-              <text x="278" y="264" text-anchor="middle" font-size="10.5" fill="#57605A">(经新丰/翁源灵活北绕)</text>
+              <text x="270" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245C3C">D9 英德市区</text>
+              <text x="270" y="264" text-anchor="middle" font-size="10.5" fill="#57605A">(经新丰/翁源北绕 · 次日逛峰林)</text>
 
               <circle cx="246" cy="358" r="5" fill="#63A355" stroke="#FFFFFF" stroke-width="1.8" />
               <text x="232" y="362" text-anchor="end" font-size="11.5" fill="#374151">D10 肇庆七星岩</text>
@@ -1891,7 +1849,7 @@
         <div class="card-head">
           <div>
             <h3 class="section-title"><span class="title-bar"></span>D1–D13 每日里程节奏分布</h3>
-            <p class="section-desc">点击柱条直达当日卡片（D5 泉州慢游 + D6 厦门休整，节奏张弛有度）</p>
+            <p class="section-desc">点击任意柱条平滑跳转并高亮展开当日行程卡</p>
           </div>
         </div>
         <div class="card-body">
@@ -1899,7 +1857,7 @@
         </div>
       </div>
 
-      <!-- 筛选栏 -->
+      <!-- 第一段筛选栏 -->
       <div class="filter-bar no-print">
         <div class="pills" data-group="tab1">
           <button type="button" class="filter-pill is-active" data-filter="all">全部 (13)</button>
@@ -1909,123 +1867,128 @@
         </div>
       </div>
 
+      <!-- D1–D13 逐日卡片列表 -->
       <div id="list-tab1" class="days-list"></div>
     </section>
 
-    <!-- ==================== TAB 2：海南逆时针环岛 (9天 + 可选2天中线) ==================== -->
+    <!-- ==================== TAB 2：海南环岛旅游公路·逆时针全打卡版 (9天 + 可选2天中线) ==================== -->
     <section id="panel-tab2" class="tab-panel" role="tabpanel">
-      <h2 class="print-tab-heading">第二段：海南逆时针环岛慢游 → 海口秀英区托运返程</h2>
+      <h2 class="print-tab-heading">第二段：海南环岛旅游公路·逆时针全打卡版 → 海口秀英区托运返程</h2>
 
       <div class="surface-card">
         <div class="card-head">
           <div>
-            <h2 class="section-title"><span class="title-bar"></span>第二段路线图｜海南逆时针环岛 → 海口秀英区托运</h2>
-            <p class="section-desc">大海始终在右手边，终点秀英区直接物流交车零回头路；如开启中线雨林将自动追加 M1–M2</p>
+            <h2 class="section-title"><span class="title-bar"></span>第二段路线图｜海南环岛旅游公路（逆时针全打卡版）</h2>
+            <p class="section-desc">完整串联高德收藏夹 31 个环岛打卡点；西线背风露营 → 东线住店回血 → 秀英外围交车托运</p>
           </div>
-          <span class="meta-pill meta-pill-fuel" id="tab2KmBadge">1,095 km · 9 天</span>
+          <span class="meta-pill meta-pill-fuel" id="tab2KmBadge">1,057 km · 9 天</span>
         </div>
         <div class="card-body">
-          <div class="svg-box" data-zoom-title="第二段路线图｜海南逆时针环岛慢游" style="background:#F4F9FB;">
-            <svg id="svg-tab2" class="route-svg" viewBox="0 0 800 520" role="img" aria-label="第二段海南逆时针环岛路线示意图">
-              <rect width="800" height="520" fill="#F4F9FB" />
+          <div class="svg-box" data-zoom-title="第二段路线图｜海南环岛旅游公路（逆时针 31 个打卡点）" style="background:#F4F9FB;">
+            <svg id="svg-tab2" class="route-svg" viewBox="0 0 800 540" role="img" aria-label="第二段海南环岛旅游公路逆时针全打卡路线示意图">
+              <rect width="800" height="540" fill="#F4F9FB" />
 
-              <!-- 海面装饰 -->
+              <!-- 海面水波纹装饰 -->
               <g stroke="#D7E7EE" stroke-width="1.3" fill="none">
-                <path d="M 38 355 Q 63 347 88 355 T 138 355" />
-                <path d="M 635 288 Q 660 280 685 288 T 735 288" />
-                <path d="M 48 152 Q 73 144 98 152 T 148 152" />
+                <path d="M 32 340 Q 57 332 82 340 T 132 340" />
+                <path d="M 656 246 Q 681 238 706 246 T 756 246" />
+                <path d="M 40 218 Q 65 210 90 218 T 140 218" />
               </g>
 
-              <!-- 左上角说明框 -->
-              <rect x="18" y="18" width="228" height="86" rx="10" fill="#FFFFFF" stroke="#CDE0D4" stroke-width="1.2" />
-              <text x="32" y="40" font-size="12.5" font-weight="800" fill="#245C3C">为什么选逆时针环岛？</text>
-              <text x="32" y="60" font-size="11.2" fill="#434E47">· 大海始终在右手边，靠边停车顺手</text>
-              <text x="32" y="78" font-size="11.2" fill="#434E47">· 西线看日落 → 东线阳光躺平</text>
-              <text x="32" y="95" font-size="11.2" fill="#434E47">· 终点秀英区直接托运，零回头路</text>
+              <!-- 左上角逆时针说明卡片 -->
+              <rect x="18" y="16" width="224" height="86" rx="10" fill="#FFFFFF" stroke="#CDE0D4" stroke-width="1.2" />
+              <text x="30" y="38" font-size="12.5" font-weight="800" fill="#245C3C">环岛旅游公路（逆时针）</text>
+              <text x="30" y="58" font-size="11" fill="#434E47">· 大海始终在右手边，靠边打卡顺手</text>
+              <text x="30" y="76" font-size="11" fill="#434E47">· 西线背风露营 → 东线住店回血</text>
+              <text x="30" y="93" font-size="11" fill="#434E47">· 全程串起 31 处高德收藏打卡点</text>
 
-              <!-- 右上角东北季风来向 -->
+              <!-- 右上角冬季东北季风来向箭头 -->
               <g stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity="0.72">
-                <line x1="742" y1="36" x2="676" y2="76" />
-                <polyline points="688,77 676,76 681,65" fill="none" />
-                <line x1="762" y1="64" x2="696" y2="104" />
-                <polyline points="708,105 696,104 701,93" fill="none" />
+                <line x1="744" y1="34" x2="678" y2="74" />
+                <polyline points="690,75 678,74 683,63" fill="none" />
+                <line x1="764" y1="62" x2="698" y2="102" />
+                <polyline points="710,103 698,102 703,91" fill="none" />
               </g>
-              <text x="724" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1">冬季东北季风来向</text>
+              <text x="726" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1">冬季东北季风来向</text>
 
               <!-- 海南岛轮廓 -->
-              <path d="M 388 106
-                       Q 440 102 478 126
-                       Q 515 162 522 220
-                       Q 518 286 482 344
-                       Q 436 406 346 430
-                       Q 282 430 250 392
-                       Q 206 342 198 278
-                       Q 208 214 252 170
-                       Q 310 120 388 106 Z"
+              <path d="M 380 118
+                       Q 432 114 466 136
+                       Q 500 166 504 202
+                       Q 506 244 492 276
+                       Q 480 326 452 366
+                       Q 412 414 342 424
+                       Q 288 424 264 384
+                       Q 228 334 226 268
+                       Q 234 208 276 168
+                       Q 324 126 380 118 Z"
                     fill="#EDF6EA" stroke="#8AB884" stroke-width="2.2" />
 
-              <!-- 中部五指山 / 可选中线雨林 -->
-              <path d="M 340 282 L 362 248 L 382 282 Z" fill="#CFE3CB" />
-              <path d="M 366 286 L 388 256 L 408 286 Z" fill="#BCD8B6" />
-              <text x="374" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#245C3C">五指山 / 琼中</text>
-              <text x="374" y="317" text-anchor="middle" font-size="10" fill="#57605A">(可选中线雨林 / H5 温泉)</text>
+              <!-- 中部五指山 / 琼中标注 -->
+              <path d="M 336 286 L 358 252 L 378 286 Z" fill="#CFE3CB" />
+              <path d="M 362 290 L 384 260 L 404 290 Z" fill="#BCD8B6" />
+              <text x="368" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#245C3C">五指山 / 琼中</text>
+              <text x="368" y="322" text-anchor="middle" font-size="10" fill="#57605A">(可选中线雨林 +2天)</text>
 
-              <!-- 逆时针骑行轨迹 -->
-              <path d="M 388 106
-                       Q 310 120 252 170
-                       Q 208 214 198 278
-                       Q 206 342 250 392
-                       Q 286 418 338 408
-                       Q 420 400 482 344
-                       Q 518 286 522 220
-                       Q 515 162 478 126
-                       Q 440 102 388 106"
-                    fill="none" stroke="#245C3C" stroke-width="4" stroke-linecap="round" />
+              <!-- 逆时针环岛旅游公路主线轨迹 -->
+              <path d="M 380 118
+                       Q 324 126 276 168
+                       Q 234 208 226 268
+                       Q 228 334 264 384
+                       Q 296 410 340 404
+                       Q 408 400 452 366
+                       Q 480 326 492 276
+                       Q 506 244 504 202
+                       Q 500 166 466 136
+                       Q 432 114 380 118"
+                    fill="none" stroke="#0E7490" stroke-width="4" stroke-linecap="round" />
 
-              <!-- 三亚主城禁摩绕行标识 -->
-              <circle cx="336" cy="428" r="5.5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" />
-              <text x="336" y="452" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">三亚主城禁摩（顺旅游公路过境）</text>
+              <!-- 海口秀英区（起点 / H9 托运终点） -->
+              <line x1="380" y1="98" x2="380" y2="111" stroke="#D97706" stroke-width="1.5" stroke-dasharray="2 2" />
+              <circle cx="380" cy="118" r="7" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+              <text x="380" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">海口秀英区（起点 / H9托运终点）</text>
+              <text x="380" y="91" text-anchor="middle" font-size="10.8" fill="#57605A">海南环岛旅游公路(起点) 逆时针出发</text>
 
-              <!-- 海口秀英 -->
-              <circle cx="388" cy="106" r="7" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
-              <text x="388" y="82" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">海口秀英区（环岛起点 / H9托运终点）</text>
+              <!-- 西线节点：H1 / H2 / H3（全部右对齐，左端留足空间零重叠） -->
+              <circle cx="276" cy="168" r="5.5" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.8" />
+              <text x="258" y="162" text-anchor="end" font-size="12" font-weight="800" fill="#1C221E">H1 永庆寺·临高角·东英</text>
+              <text x="258" y="179" text-anchor="end" font-size="10.5" fill="#57605A">火山海岸驿站 / 龙井 / 龙门激浪</text>
 
-              <!-- H1 -->
-              <circle cx="252" cy="170" r="5.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="1.8" />
-              <text x="236" y="168" text-anchor="end" font-size="12" font-weight="700" fill="#1C221E">H1 峨蔓火山 · 白马井</text>
-              <text x="236" y="184" text-anchor="end" font-size="10.5" fill="#57605A">玄武岩海岸 / 渔港海鲜</text>
+              <circle cx="226" cy="268" r="5.5" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.8" />
+              <text x="208" y="262" text-anchor="end" font-size="12" font-weight="800" fill="#1C221E">H2 古盐田·海花岛·棋子湾</text>
+              <text x="208" y="279" text-anchor="end" font-size="10.5" fill="#57605A">古海忆韵观景台 · 东方市</text>
 
-              <!-- H2 -->
-              <circle cx="198" cy="278" r="5.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="1.8" />
-              <text x="182" y="274" text-anchor="end" font-size="12" font-weight="700" fill="#1C221E">H2 棋子湾 · 东方鱼鳞洲</text>
-              <text x="182" y="290" text-anchor="end" font-size="10.5" fill="#57605A">西线精华 / 灯塔橘子海日落</text>
+              <circle cx="264" cy="384" r="5.5" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.8" />
+              <text x="246" y="378" text-anchor="end" font-size="12" font-weight="800" fill="#1C221E">H3 莺歌海盐场 · 天涯小镇</text>
+              <text x="246" y="395" text-anchor="end" font-size="10.5" fill="#57605A">天空之镜 / 蓝白海边民宿</text>
 
-              <!-- H3 -->
-              <circle cx="250" cy="392" r="5.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="1.8" />
-              <text x="234" y="392" text-anchor="end" font-size="12" font-weight="700" fill="#1C221E">H3 莺歌海盐场 · 崖州</text>
-              <text x="234" y="408" text-anchor="end" font-size="10.5" fill="#57605A">天空之镜 / 避三亚主城</text>
+              <!-- 南端三亚主城禁摩外围绕行红点 -->
+              <circle cx="342" cy="424" r="5.8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+              <text x="342" y="450" text-anchor="middle" font-size="11.2" font-weight="800" fill="#B91C1C">三亚主城禁摩（外围绕行去太阳湾）</text>
 
-              <!-- H4-H5 兴隆休整 -->
-              <circle cx="482" cy="344" r="6.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="2" />
-              <text x="500" y="336" font-size="12.5" font-weight="800" fill="#245C3C">H4-H5 万宁兴隆（连住休整）</text>
-              <text x="500" y="354" font-size="11" fill="#434E47">清水湾 / 日月湾 / 石梅湾 / 神州半岛</text>
+              <!-- 东线节点：H4-H5 / H6 / H7 / H8（全部左对齐，纵横间距宽裕零重叠） -->
+              <circle cx="452" cy="366" r="6.5" fill="#245C3C" stroke="#FFFFFF" stroke-width="2" />
+              <text x="470" y="355" font-size="12" font-weight="800" fill="#245C3C">H4-H5 太阳湾·自由灯塔·香水湾</text>
+              <text x="470" y="373" font-size="10.8" fill="#434E47">黎安海归小镇 · 日月湾 · 石梅湾（连住休整）</text>
 
-              <!-- H6-H7 潭门/龙楼 -->
-              <circle cx="522" cy="220" r="6" fill="#245C3C" stroke="#FFFFFF" stroke-width="1.8" />
-              <text x="540" y="216" font-size="12" font-weight="700" fill="#1C221E">H6-H7 潭门 · 文昌龙楼</text>
-              <text x="540" y="233" font-size="10.5" fill="#57605A">渔港海鲜 / 石头公园 / 铜鼓岭</text>
+              <circle cx="492" cy="276" r="5.5" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.8" />
+              <text x="510" y="270" font-size="12" font-weight="800" fill="#1C221E">H6 燕子洞 · 任意门 · 牛奶海</text>
+              <text x="510" y="287" font-size="10.5" fill="#57605A">山钦湾黑礁石 / 潭门渔港海鲜</text>
 
-              <!-- H8 木兰湾/铺前 -->
-              <circle cx="478" cy="126" r="5.5" fill="#63A355" stroke="#FFFFFF" stroke-width="1.8" />
-              <text x="496" y="126" font-size="12" font-weight="700" fill="#1C221E">H8 木兰湾 · 铺前古镇</text>
-              <text x="496" y="142" font-size="10.5" fill="#57605A">绕海口主城直抵秀英外围备托运</text>
+              <circle cx="504" cy="202" r="5.5" fill="#0E7490" stroke="#FFFFFF" stroke-width="1.8" />
+              <text x="522" y="196" font-size="12" font-weight="800" fill="#1C221E">H7 椰林1号 · 月亮湾观景台</text>
+              <text x="522" y="213" font-size="10.5" fill="#57605A">文昌龙楼慢游 / 建议住店</text>
 
-              <!-- 右下角远海空白区：东北季风提示框（零重叠） -->
-              <rect x="548" y="408" width="234" height="94" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4" />
-              <text x="562" y="430" font-size="12" font-weight="800" fill="#0369A1">12月冬季东北季风提示</text>
-              <text x="562" y="450" font-size="11" fill="#475569">· 西线/南线（东方-崖州-万宁）背风</text>
-              <text x="562" y="467" font-size="11" fill="#475569">  温暖晴朗，白天常达 24–27℃</text>
-              <text x="562" y="485" font-size="11" fill="#475569">· H7-H8 文昌/木兰湾迎风，注意控速</text>
+              <circle cx="466" cy="136" r="5.5" fill="#63A355" stroke="#FFFFFF" stroke-width="1.8" />
+              <text x="484" y="129" font-size="12" font-weight="800" fill="#1C221E">H8 抱虎角 · 风车海岸</text>
+              <text x="484" y="146" font-size="10.5" fill="#57605A">木兰湾灯塔 · 新阜海观景台</text>
+
+              <!-- 右下角远海空白区：12月冬季东北季风提示卡片（与 H4-H5 保持近 50px 净空） -->
+              <rect x="544" y="424" width="238" height="96" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4" />
+              <text x="558" y="446" font-size="12" font-weight="800" fill="#0369A1">12月冬季东北季风提示</text>
+              <text x="558" y="466" font-size="11" fill="#475569">· 西线/南线（峨蔓-东方-万宁）背风</text>
+              <text x="558" y="483" font-size="11" fill="#475569">  温暖晴朗，白天常达 24–27℃</text>
+              <text x="558" y="502" font-size="11" fill="#475569">· H7-H8 文昌/木兰湾迎风，注意防横风</text>
             </svg>
             <span class="svg-zoom-hint no-print">🔍 点击放大 / 缩放</span>
           </div>
@@ -2037,8 +2000,8 @@
       <div class="surface-card">
         <div class="card-head">
           <div>
-            <h3 class="section-title"><span class="title-bar"></span>海南段每日里程节奏</h3>
-            <p class="section-desc">点击柱条直达当日日程；全部在 175 km 以内，真正海岛度假节奏</p>
+            <h3 class="section-title"><span class="title-bar"></span>海南环岛旅游公路每日里程节奏</h3>
+            <p class="section-desc">点击柱条直达当日日程；单日 15–185 km，从容刷完 31 处高德收藏打卡点</p>
           </div>
         </div>
         <div class="card-body">
@@ -2046,7 +2009,7 @@
         </div>
       </div>
 
-      <!-- 筛选栏 -->
+      <!-- 第二段筛选栏 -->
       <div class="filter-bar no-print">
         <div class="pills" data-group="tab2">
           <button type="button" class="filter-pill is-active" data-filter="all" id="tab2AllPill">全部 (9)</button>
@@ -2056,6 +2019,7 @@
         </div>
       </div>
 
+      <!-- H1–H9（及可选 M1–M2）逐日卡片列表 -->
       <div id="list-tab2" class="days-list"></div>
     </section>
 
@@ -2063,7 +2027,7 @@
     <section id="panel-tab3" class="tab-panel" role="tabpanel">
       <h2 class="print-tab-heading">第三段：琼州海峡轮渡 · 海南露营 · 海口托运与 19 项装备清单</h2>
 
-      <!-- 港口官方热线一键拨打/复制条 -->
+      <!-- 3 张港口官方热线卡片（一键拨打 + 一键复制） -->
       <div class="hotline-grid">
         <div class="hotline-card">
           <div>
@@ -2097,6 +2061,7 @@
         </div>
       </div>
 
+      <!-- 4 张核心实操攻略卡片 -->
       <div class="guide-grid">
         <article class="guide-panel">
           <h3 class="guide-panel-title">
@@ -2129,8 +2094,8 @@
           </h3>
           <ul class="bullet-list">
             <li><strong>必避禁摩区：</strong>杭州主城、温州主城（含七都大桥）及龙湾非国道段、福州主城、厦门岛内（及集美 2026 新增局部限行段）、广深莞佛珠连片禁摩区、湛江霞山/赤坎、三亚主城、海口核心城区。</li>
-            <li><strong>北绕珠三角思路：</strong>河源 → 新丰 → 韶关翁源 → 英德 → 肇庆最省心（一寸不碰广州）；若当天按高德摩托导航灵活过境，坚决避开广州主城、花都/增城/番禺及佛山城镇主干道。</li>
-            <li><strong>出发前整备与途中自检：</strong>出发前直接换全合成机油并查胎压/刹车片；全程 4,000 km 不换油没问题，但建议每 1,000 km 顺手拔机油尺看一眼油位防缺油，D9 粤北与海南西线见正规油站就补满。</li>
+            <li><strong>北绕珠三角思路：</strong>河源 → 新丰 → 韶关翁源 → 英德市区 → 肇庆最省心（一寸不碰广州）；若当天按高德摩托导航灵活过境，坚决避开广州主城、花都/增城/番禺及佛山城镇主干道。</li>
+            <li><strong>出发前整备与途中自检：</strong>出发前直接换全合成机油并查胎压/刹车片；每 1,000 km 顺手拔机油尺看油位油色，D13 落地海口累计 ~2,770 km 时重点检查，若发黑或明显损耗建议在秀英外围换瓶全合成再环岛。</li>
           </ul>
         </article>
 
@@ -2148,7 +2113,7 @@
         </article>
       </div>
 
-      <!-- 19 项行前装备与证件核对清单 -->
+      <!-- 19 项行前装备、证件与海南露营核对清单 + JSON 备份恢复栏 -->
       <div class="surface-card">
         <div class="card-head">
           <div>
@@ -2175,22 +2140,22 @@
   <!-- 页脚 -->
   <footer>
     <div class="container footer-inner">
-      <div><strong>苏州 → 海南摩旅路书</strong> · 100% 离线单文件版</div>
+      <div><strong>苏州 → 海南摩旅路书（环岛旅游公路终版）</strong> · 100% 离线单文件</div>
       <div>管住右手 · 不赶夜路 · 平安看海 🏍️🌊⛺</div>
     </div>
   </footer>
 
-  <!-- 底部悬浮快捷条（滚动后显现） -->
+  <!-- 底部悬浮快捷条（滚动超过 320px 显示） -->
   <div class="floating-dock no-print" id="floatingDock">
     <span class="dock-stat">进度 <strong id="dockPct">0%</strong></span>
     <button type="button" class="dock-btn" id="jumpNextUndoneBtn">▶ 定位下一段</button>
     <button type="button" class="dock-btn dock-btn-ghost" id="scrollTopBtn">↑ 顶部</button>
   </div>
 
-  <!-- Toast 轻提示 -->
+  <!-- 应用内轻量 Toast 提示 -->
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-  <!-- 全屏地图缩放弹窗（支持 + / - / 还原、Esc 关闭与背景滚动锁定） -->
+  <!-- 全屏路线大图缩放弹窗（支持 75%–250%、Esc 关闭、锁定 body 背景滚动） -->
   <div class="modal-backdrop no-print" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
     <div class="modal-box modal-box-map">
       <div class="map-modal-head">
@@ -2209,7 +2174,7 @@
     </div>
   </div>
 
-  <!-- 通用确认弹窗（替代浏览器 confirm） -->
+  <!-- 应用内自定义确认弹窗（完全替代原生 confirm） -->
   <div class="modal-backdrop no-print" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-box">
       <h3 id="confirmTitle" style="font-size:16.5px; font-weight:800; margin-bottom:8px;">确认操作</h3>
@@ -2223,10 +2188,11 @@
 
   <script>
     (function () {
+      // 沿用旧 Key，直接替换旧文件打开也不会丢失已勾选的装备清单或随记
       const STORAGE_KEY = 'suzhou_hainan_roadbook_macau_v1';
 
       /* ===================================================================
-       * 1. 结构化行程数据（第一段 16 天含澳门 + 第二段 9 天海南 + 可选 2 天中线）
+       * 1. 结构化行程数据（Tab 1: 13 天实测 2,773 km + Tab 2: 9 天 1,095 km + 可选中线 305 km）
        * =================================================================== */
       const TAB1_DAYS = [
         {
@@ -2234,166 +2200,192 @@
           dest: '绍兴新昌县',
           route: '苏州 → 绍兴新昌（或天台）',
           desc: '趁首日精力充沛尽快甩开江浙湿冷；钱塘江过江路线自选。宿新昌吃榨面/芋饺，或天台次日早逛国清寺。',
-          warn: '避坑：出发前一晚用高德「摩托车模式」核对非高速过钱塘江路线，避开杭州主城禁摩区与高速跨江通道；12月天黑早，16:30 刚到绍兴外围/嵊州直接落脚不硬赶。', warnType: 'amber'
+          warn: '避坑：出发前一晚用高德「摩托车模式」核对非高速过钱塘江路线，避开杭州主城禁摩区与高速跨江通道；12月天黑早，16:30 刚到绍兴外围/嵊州直接落脚不硬赶。',
+          warnType: 'amber'
         },
         {
           id: 'D2', km: 226, hours: '~6.5h', key: false, level: 'med',
           dest: '温州乐清市',
           route: '新昌/天台 → 台州临海 → 温州乐清',
           desc: '上午逛临海台州府城紫阳街，吃海苔饼与蛋清羊尾，下午轻松抵乐清或雁荡山脚落脚。',
-          warn: '', warnType: ''
+          warn: '',
+          warnType: ''
         },
         {
           id: 'D3', km: 220, hours: '~6h', key: true, level: 'med',
           dest: '宁德霞浦县',
           route: '乐清 → 苍南 168 黄金海岸 → 霞浦',
           desc: '只切苍南 168 黄金海岸精华段（炎亭→渔寮→霞关，风车、礁石、渔村），傍晚无缝衔接霞浦东壁村日落。',
-          warn: '避坑：温州主城区全天禁摩（含七都大桥），龙湾区 7:00–22:00 限外牌（仅 G228/G330 可过境）；168 弯多均速慢，建议 7:30 前出发且勿贪全线以免错过霞浦日落，海崖桥梁注意横风。', warnType: 'amber'
+          warn: '避坑：温州主城区全天禁摩（含七都大桥），龙湾区 7:00–22:00 限外牌（仅 G228/G330 可过境）；168 弯多均速慢，建议 7:30 前出发且勿贪全线以免错过霞浦日落，海崖桥梁注意横风。',
+          warnType: 'amber'
         },
         {
           id: 'D4', km: 280, hours: '~7h', key: false, level: 'hard',
           dest: '泉州丰泽区',
           route: '霞浦 → 泉州',
           desc: '沿 G228 一路南下，早 8:00 出发傍晚稳稳抵达泉州，入住带监控停车场酒店。',
-          warn: '避坑：严格绕开福州主城禁摩区及泉州中心城区限行路段。', warnType: 'red'
+          warn: '避坑：严格绕开福州主城禁摩区及泉州中心城区限行路段。',
+          warnType: 'red'
         },
         {
           id: 'D5', km: 15, hours: '卸包休整', key: true, level: 'easy',
           dest: '泉州西街',
           route: '泉州全天慢游',
           desc: '车停酒店休息，步行或乘小白车逛西街、开元寺、关岳庙、浔埔村、洛伽寺，吃面线糊、姜母鸭与四果汤。',
-          warn: '', warnType: ''
+          warn: '',
+          warnType: ''
         },
         {
           id: 'D6', km: 85, hours: '~2h', key: false, level: 'easy',
           dest: '厦门集美学村',
           route: '泉州 → 厦门集美',
           desc: '睡到自然醒轻骑至集美，车停集美酒店坐海上地铁 1 号线进岛逛沙坡尾或鼓浪屿。',
-          warn: '避坑：严禁驶入厦门岛内；2026年4月起集美部分道路新增禁摩，务必看实时摩托导航避开限行段。', warnType: 'red'
+          warn: '避坑：严禁驶入厦门岛内；2026年4月起集美部分道路新增局部限行，务必看实时摩托导航避开限行段。',
+          warnType: 'red'
         },
         {
           id: 'D7', km: 195, hours: '~5h', key: false, level: 'easy',
           dest: '潮州古城',
           route: '厦门集美 → 潮州',
           desc: '车停潮州古城外围，步行逛牌坊街与广济桥灯光秀，晚上狂吃鲜切牛肉火锅与潮汕生腌。',
-          warn: '机动选项：若兴致高且时间宽裕，可在厦门与潮州间加住一晚漳州东山岛。', warnType: 'blue'
+          warn: '机动选项：若兴致高且时间宽裕，可在厦门与潮州间加住一晚漳州东山岛。',
+          warnType: 'blue'
         },
         {
-          id: 'D8', km: 285, hours: '~6.8h', key: false, level: 'hard',
+          id: 'D8', km: 301, hours: '~7.2h', key: false, level: 'hard',
           dest: '河源源城区',
           route: '潮州 → 河源（直切不绕梅州）',
           desc: '避开汕头中心城区，经揭西/紫金直线推进至河源（比绕梅州省近 100km），傍晚逛万绿湖吃客家菜。',
-          warn: '避坑：绕开汕头中心城区外牌限行；若中途想慢骑也可在揭西或紫金落脚。', warnType: 'amber'
+          warn: '避坑：实测非高速约 301 km 且 12 月广东傍晚 17:40 天黑，务必 8:00 前出发；避汕头中心城区，累了可在揭西或紫金提前落脚。',
+          warnType: 'amber'
         },
         {
-          id: 'D9', km: 261, hours: '~6.5h', key: true, level: 'hard',
-          dest: '清远英德英西峰林',
-          route: '河源 → 清远英德·英西峰林',
-          desc: '优先经新丰、翁源北绕广州（或按当日高德摩托导航避开限行抓拍点灵活过境），直接住进广东「小桂林」英西峰林（宿黄花镇或九龙镇）。',
-          warn: '合规提示：坚决避开广州主城及花都/增城/番禺城镇主干道；新丰到佛冈常规线易擦边从化，走翁源最省心，也可结合实时摩托导航见机行事。', warnType: 'red'
+          id: 'D9', km: 261, hours: '~7.5h', key: true, level: 'hard',
+          dest: '清远英德市',
+          route: '河源 → 翁源 → 清远英德市区',
+          desc: '经新丰、韶关翁源北绕广州抵达英德市区落脚（直奔英西峰林九龙镇需 327 km/9h 太赶，留到次日上午慢骑最舒服）。',
+          warn: '合规红线：8:00 前出发防摸黑，坚决避开广州主城及花都/增城/番禺城镇主干道；走翁源线一寸不碰广州最省心，亦可结合高德实时摩托导航灵活过境。',
+          warnType: 'red'
         },
         {
-          id: 'D10', km: 211, hours: '~5.7h', key: false, level: 'med',
+          id: 'D10', km: 241, hours: '~5.6h', key: false, level: 'med',
           dest: '肇庆七星岩',
-          route: '英德 → 肇庆',
-          desc: '上午慢骑英西峰林喀斯特田园，经清新、四会绕开佛山禁摩区进肇庆，傍晚逛七星岩。',
-          warn: '', warnType: ''
+          route: '英德市区 → 英西峰林（九龙镇）→ 肇庆',
+          desc: '上午从英德市区轻骑英西峰林喀斯特田园（九龙/黄花镇，~65 km），午后经清新、四会绕开佛山禁摩区抵肇庆逛七星岩。',
+          warn: '',
+          warnType: ''
         },
         {
-          id: 'D11', km: 225, hours: '~5.5h', key: true, level: 'med',
+          id: 'D11', km: 233, hours: '~6.5h', key: true, level: 'med',
           dest: '阳江海陵岛',
           route: '肇庆 → 新兴/阳春 → 阳江海陵岛',
           desc: '经新兴、阳春直下阳江海陵岛重接 G228！12 月 22℃+ 淡季海景房性价比极高，骑车环岛吹海风吃海鲜。',
-          warn: '', warnType: ''
+          warn: '',
+          warnType: ''
         },
         {
           id: 'D12', km: 274, hours: '~7h', key: false, level: 'hard',
           dest: '湛江遂溪县',
           route: '阳江海陵岛 → 湛江遂溪',
           desc: '粤西平原路况顺畅，夜宿遂溪吃炭烤生蚝与白切鸡，提前致电徐闻港（0759-4663889）确认次日班次。',
-          warn: '避坑：严格绕开湛江霞山/赤坎禁摩主城区。', warnType: 'red'
+          warn: '避坑：严格绕开湛江霞山/赤坎禁摩主城区。',
+          warnType: 'red'
         },
         {
           id: 'D13', km: 140, hours: '~3.5h + 轮渡', key: true, level: 'easy',
           dest: '海口新海港',
           route: '遂溪 → 徐闻港/铁路北港 → 轮渡进海口',
           desc: '上午从容登船跨琼州海峡，下午落地海口秀英/西海岸休整，准备次日开启海南逆时针环岛。',
-          warn: '提示：提前 60–90 分钟到港安检；下船走海口西海岸外围，避开海口禁摩主城区。', warnType: 'amber'
+          warn: '提示：提前 60–90 分钟到港安检，下船避开海口禁摩主城；此时已累计 ~2,770 km，落地顺手拔机油尺看油位油色，若发黑或明显损耗建议在秀英外围换瓶全合成机油再环岛。',
+          warnType: 'amber'
         }
       ];
 
       const TAB2_BASE_BEFORE_RETURN = [
         {
-          id: 'H1', km: 175, hours: '~4.5h', key: false, level: 'med',
-          dest: '儋州白马井镇',
+          id: 'H1', km: 145, hours: '~4h', key: true, level: 'med',
+          dest: '儋州火山海岸驿站',
+          pois: ['海口市', '海南环岛旅游公路(起点)', '永庆寺', '临高角风景区', '东英国际慢城赶海公园', '儋州火山海岸驿站', '龙井沙滩', '龙门激浪'],
           campTag: '🏕️ 推荐露营 ★★★★', campHotel: false,
-          campTip: '优先选峨蔓火山海岸或夕照儋耳驿站附近有公厕的合规平地扎营（16:00前确认不清场、避开椰子树下）。',
-          route: '海口秀英 → 峨蔓火山海岸 → 儋州白马井',
-          desc: '逆时针西线启程，大海始终在右手边；打卡峨蔓玄武岩海岸，晚宿白马井或驿站外围扎营吃海鲜。',
+          campTip: '优先选儋州火山海岸驿站或龙井沙滩外围有公厕的合规平地扎营（16:00前确认不清场、避开椰子树下）。',
+          route: '海口秀英 → 环岛旅游公路起点 → 临高角 → 儋州火山海岸（峨蔓）',
+          desc: '从环岛旅游公路起点正式发车，逆时针贴海骑行，大海始终在右手边；一路串起盈滨半岛永庆寺、临高角、东英赶海公园，傍晚看龙井沙滩与龙门激浪火山海岸日落。',
           warn: '', warnType: ''
         },
         {
-          id: 'H2', km: 160, hours: '~4h', key: true, level: 'med',
-          dest: '海南东方鱼鳞洲',
+          id: 'H2', km: 185, hours: '~5h', key: true, level: 'med',
+          dest: '海南东方市',
+          pois: ['千年古盐田', '中国海南海花岛', '棋子湾', '古海忆韵观景台', '东方市'],
           campTag: '🏕️ 最佳露营 ★★★★★', campHotel: false,
-          campTip: '全岛最佳露营段！棋子湾大角/中角外围或鱼鳞洲外围背风暖和、日落绝美；避开景区核心收费滩，打满沙滩长地钉与防风绳。',
-          route: '白马井 → 昌江棋子湾 → 东方鱼鳞洲',
-          desc: '环岛西线精华段，逛棋子湾礁石滩，傍晚在东方鱼鳞洲灯塔看橘子海日落、吃烤乳猪。',
+          campTip: '全岛最佳露营段！棋子湾外围或东方鱼鳞洲外围背风暖和、日落绝美；避开收费核心滩，打满沙滩长地钉与防风绳。',
+          route: '儋州峨蔓 → 千年古盐田 → 海花岛 → 棋子湾 → 东方市',
+          desc: '探访洋浦千年古盐田、打卡海花岛双塔，沿最美西线环岛旅游公路穿行棋子湾与古海忆韵观景台，傍晚抵东方市看海边日落、吃东方烤乳猪。',
           warn: '', warnType: ''
         },
         {
-          id: 'H3', km: 175, hours: '~4.5h', key: false, level: 'med',
-          dest: '三亚崖州区',
+          id: 'H3', km: 146, hours: '~4.5h', key: false, level: 'med',
+          dest: '三亚天涯小镇',
+          pois: ['莺歌海盐场', '天涯小镇'],
           campTag: '🏕️ 推荐露营 ★★★★', campHotel: false,
-          campTip: '乐东龙沐湾/莺歌海落日公路周边人少背风好扎营，提前确认附近冲淡水（5–10元/次）与公厕位置。',
-          route: '东方 → 莺歌海盐场 → 三亚崖州',
-          desc: '打卡莺歌海盐场「天空之镜」，傍晚抵龙沐湾/崖州逛古城、吃港门粉与清补凉。',
-          warn: '避坑：避开三亚主城禁摩区，次日顺环岛旅游公路三亚段过境切入东线。', warnType: 'red'
+          campTip: '可在乐东龙沐湾/莺歌海落日公路背风平地露营，或直接入住天涯小镇蓝白海边民宿看日落。',
+          route: '东方市 → 莺歌海盐场 → 天涯小镇',
+          desc: '走旅游公路西南部打卡「天空之镜」莺歌海盐场，下午抵达蓝白风情的天涯小镇逛海边巷子、喝咖啡看日落。',
+          warn: '避坑：天涯小镇位于三亚主城西侧，三亚市主城区（河东路、三亚湾、大东海核心区）禁摩严查；若想逛三亚市区建议车停外围打车或公交进城。',
+          warnType: 'red'
         },
         {
-          id: 'H4', km: 155, hours: '~4h', key: false, level: 'med',
-          dest: '万宁兴隆镇',
+          id: 'H4', km: 176, hours: '~5.2h', key: true, level: 'med',
+          dest: '万宁石梅湾',
+          pois: ['三亚市(外围绕行)', '太阳湾海滩', '自由灯塔', '黎安海归小镇', '香水湾滨海公路网红点', '日月湾海滩', '石梅湾'],
           campTag: '🏨 建议切回住店', campHotel: true,
-          campTip: '连露 2–3 晚后强烈建议在兴隆镇住百元宾馆：集中洗热水澡、洗晒衣物、给充电宝与头盔蓝牙充满电（避开日月湾旺季清场）。',
-          route: '崖州 → 陵水清水湾 → 万宁兴隆',
-          desc: '顺旅游公路过境进入东线，逛清水湾、骑行日月湾椰林公路，抵达兴隆喝南洋咖啡。',
-          warn: '', warnType: ''
+          campTip: '连露 2–3 晚后强烈建议住万宁石梅湾/兴隆百元宾馆：集中洗热水澡、洗晒衣物、给充电宝与头盔蓝牙补满电。',
+          route: '天涯小镇 → 绕三亚 → 太阳湾 → 自由灯塔 → 香水湾 → 石梅湾',
+          desc: '高颜值爆表的一天！外围绕过三亚禁摩主城切入亚龙湾打卡太阳湾最美沿海路，经清水湾自由灯塔、黎安海归小镇、香水湾滨海公路与日月湾椰林，傍晚落脚石梅湾/兴隆。',
+          warn: '避坑：切勿骑摩托穿越三亚主城河东路/三亚湾核心禁摩区，请全程开高德「摩托车模式」绕外围前往太阳湾海滩。',
+          warnType: 'red'
         },
         {
           id: 'H5', km: 45, hours: '卸包休整', key: true, level: 'easy',
           dest: '万宁石梅湾',
-          campTag: '🏨 续住兴隆 · 白天午休营', campHotel: true,
-          campTip: '白天把帐篷带去石梅湾或神州半岛安静椰林边缘铺充气垫吹风睡午觉，晚上回兴隆宾馆舒舒服服洗漱。',
-          route: '万宁兴隆全天躺平',
-          desc: '轻装慢逛石梅湾、神州半岛灯塔，彻底享受暖冬。',
-          warn: '机动玩法：若想换口味，可轻装拐去保亭或五指山泡热带雨林温泉。', warnType: 'blue'
+          pois: ['石梅湾', '日月湾海滩'],
+          campTag: '🏨 续住万宁 · 白天午休营', campHotel: true,
+          campTip: '轻装把帐篷与充气垫带到石梅湾安静椰林边午休吹海风，傍晚回宾馆舒舒服服洗漱喝兴隆南洋咖啡。',
+          route: '万宁石梅湾 / 日月湾全天躺平',
+          desc: '彻底放空不赶路！把前一天最喜欢的日月湾冲浪公路与石梅湾慢逛一遍，吃斑斓糕、喝兴隆咖啡。',
+          warn: '机动玩法：若想换口味，可轻装拐去保亭或五指山泡热带雨林温泉。',
+          warnType: 'blue'
         },
         {
-          id: 'H6', km: 175, hours: '~4.5h', key: false, level: 'med',
-          dest: '文昌龙楼镇',
+          id: 'H6', km: 115, hours: '~3.5h', key: false, level: 'med',
+          dest: '琼海潭门牛奶海',
+          pois: ['燕子洞', '任意门', '牛奶海'],
           campTag: '🏕️ 可选露营 ★★★', campHotel: false,
-          campTip: '若继续露营可在潭门或博鳌外围防风林背风侧扎营；东线东北季风渐强，如夜风大果断住龙楼镇宾馆。',
-          route: '万宁兴隆 → 琼海潭门 → 文昌龙楼',
-          desc: '中午潭门渔港现挑海鲜加工，下午经博鳌与东郊椰林抵达文昌龙楼。',
+          campTip: '可在博鳌/潭门外围防风林背风侧扎营；东线东北季风渐强，如夜风大果断住潭门镇吃渔港海鲜。',
+          route: '石梅湾 → 燕子洞 → 任意门 → 牛奶海（潭门）',
+          desc: '沿旅游公路东线北上，打卡山钦湾黑礁石溶洞「燕子洞」，下午串联博鳌/潭门网红「任意门」与果冻色「牛奶海」，晚上潭门渔港现挑海鲜加工。',
           warn: '', warnType: ''
         },
         {
-          id: 'H7', km: 50, hours: '轻装慢游', key: false, level: 'easy',
-          dest: '文昌石头公园',
+          id: 'H7', km: 85, hours: '~2.5h', key: false, level: 'easy',
+          dest: '文昌月亮湾观景台',
+          pois: ['椰林1号观景台', '月亮湾观景台'],
           campTag: '🏨 建议住店 ★★', campHotel: true,
-          campTip: '文昌迎冬季东北季风，夜间海边风大偏凉（15–18℃）且风噪很吵，不建议硬露营，住龙楼镇更睡得好。',
-          route: '文昌龙楼慢游',
-          desc: '轻装逛石头公园与铜鼓岭，品尝文昌鸡、糟粕醋与老爸茶。',
-          warn: '提示：文昌沿海迎冬季东北季风，骑行和拍照注意防横风。', warnType: 'amber'
+          campTip: '文昌迎冬季东北季风，夜间海边风大偏凉（15–18℃）且风噪大，建议住文昌龙楼镇宾馆睡个好觉。',
+          route: '牛奶海（潭门）→ 椰林1号观景台 → 月亮湾观景台（龙楼）',
+          desc: '超轻松看海日！穿行文昌椰林海岸打卡「椰林1号观景台」与「月亮湾观景台」，顺路可逛龙楼石头公园，品尝正宗文昌鸡与老爸茶。',
+          warn: '提示：文昌段迎东北季风，高架与海滨开阔路注意防横风。',
+          warnType: 'amber'
         },
         {
           id: 'H8', km: 145, hours: '~4h', key: true, level: 'med',
-          dest: '海口秀英区',
+          dest: '海口市秀英区',
+          pois: ['抱虎角', '文昌风车海岸', '木兰湾灯塔', '新阜海观景台', '海口市(秀英区)'],
           campTag: '🏨 建议住店 · 备托运', campHotel: true,
-          campTip: '木兰湾风力极大，且当晚回到海口秀英需要晒干收好帐篷、打包快递装备，住秀英外围宾馆最省心。',
-          route: '龙楼 → 木兰湾 → 铺前古镇 → 海口秀英区',
-          desc: '打卡海南最北端木兰湾风车海岸、铺前吃地道糟粕醋，绕海口主城直抵秀英区。',
-          warn: '托运前准备：如不加中线，今日提前与秀英物流点确认具体交车地址（避开椰海大道以北禁摩区）及油量要求，留少油即可勿跑干。', warnType: 'amber'
+          campTip: '木兰湾风力极大，当晚回秀英区外围宾馆晒干收好帐篷、打包快递装备最省心。',
+          route: '月亮湾 → 抱虎角 → 文昌风车海岸 → 木兰湾灯塔 → 新阜海观景台 → 海口秀英区',
+          desc: '环岛收官精华！连刷抱虎角礁石灯塔、文昌风车海岸、海南最北端木兰湾灯塔与新阜海观景台，经铺前吃糟粕醋后绕开海口禁摩主城直抵秀英区。',
+          warn: '托运前准备：如不加中线，今日提前与秀英区物流点（椰海大道及以南或新海港外围）确认具体地址及油量要求，留少油即可勿跑干。',
+          warnType: 'amber'
         }
       ];
 
@@ -2403,23 +2395,27 @@
           dest: '海南五指山市',
           route: '海口外围 → 屯昌 → 琼中 → 五指山市',
           desc: '沿海榆中线 G224 深入热带雨林腹地，中午琼中吃苗家三色饭/黎族竹筒饭，傍晚五指山吸氧慢休。',
-          warn: '提示：若行程中就确定走中线，直接在 H3 崖州或 H5 万宁北切五指山回海口更顺；山路弯多，9:00 后发车防薄雾，下长坡交替点刹。', warnType: 'amber'
+          warn: '提示：若行程中就确定走中线，直接在 H3 崖州或 H5 万宁北切五指山回海口更顺；山路弯多，9:00 后发车防薄雾，下长坡交替点刹。',
+          warnType: 'amber'
         },
         {
           id: 'M2', km: 140, hours: '~4h', key: false, level: 'med', optional: true,
           dest: '海口秀英区',
           route: '五指山市 → 水满乡雨林 → 返回海口秀英',
-          desc: '上午逛水满乡喝五指山红茶，午后轻松返回海口秀英区并刻意控油准备明日托运。',
-          warn: '托运前准备：提前确认秀英物流点具体地址（避开椰海大道以北禁摩区）与油量要求，抵达时留少油即可。', warnType: 'amber'
+          desc: '上午逛水满乡喝五指山红茶，午后轻松返回海口秀英区并准备明日托运。',
+          warn: '托运前准备：提前确认秀英物流点具体地址（避开椰海大道以北禁摩区）与油量要求，抵达时留少油即可。',
+          warnType: 'amber'
         }
       ];
 
       const TAB2_RETURN_DAY = {
         id: 'H9', km: 15, hours: '托运 + 返程', key: true, level: 'easy',
         dest: '海口美兰国际机场',
+        pois: ['海口秀英区物流园', '海口美兰国际机场'],
         route: '海口秀英区物流托运交车 → 美兰机场飞回苏州',
         desc: '按承运商书面要求交车打木架、360° 录外观视频并买足额保价；头盔边包寄快递，人轻装逛骑楼老街后飞回苏。',
-        warn: '收官核对：留存好物流运单号、保价凭证与装车打架照片。', warnType: 'blue'
+        warn: '收官核对：留存物流运单号、保价凭证与装车打架照片。',
+        warnType: 'blue'
       };
 
       const GEAR_ITEMS = [
@@ -2445,7 +2441,7 @@
       ];
 
       /* ===================================================================
-       * 2. 状态管理与本地持久化
+       * 2. 状态管理与 localStorage 本地持久化
        * =================================================================== */
       const DEFAULT_STATE = {
         activeTab: 'tab1',
@@ -2470,7 +2466,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return cloneDefault();
           return Object.assign(cloneDefault(), JSON.parse(raw));
-        } catch (e) {
+        } catch (err) {
           return cloneDefault();
         }
       }
@@ -2484,13 +2480,13 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
+        } catch (err) {
           showToast('本地存储受限，建议导出 JSON 备份');
         }
       }
 
       /* ===================================================================
-       * 3. 动态天数、里程与日期计算
+       * 3. 动态天数、里程与公历日期计算
        * =================================================================== */
       function getTab2Days() {
         return state.includeMidline
@@ -2510,8 +2506,8 @@
 
       function parseBaseDate(str) {
         if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return new Date(2026, 11, 1);
-        const [y, m, d] = str.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
+        const parts = str.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
         return Number.isNaN(dt.getTime()) ? new Date(2026, 11, 1) : dt;
       }
 
@@ -2540,8 +2536,19 @@
           .replace(/"/g, '&quot;');
       }
 
+      // 为环岛打卡点生成精准高德搜索链接（自动补齐海南前缀防搜到外省同名点）
+      function buildPoiAmapUrl(poi) {
+        const cleaned = String(poi || '')
+          .replace(/\(外围绕行\)/g, '')
+          .replace(/\(秀英区\)/g, '秀英区')
+          .trim();
+        const hasRegion = /^(海南|海口|三亚|东方|儋州|文昌|万宁|陵水|琼海|昌江|临高|中国海南)/.test(cleaned);
+        const keyword = hasRegion ? cleaned : ('海南 ' + cleaned);
+        return `https://uri.amap.com/search?keyword=${encodeURIComponent(keyword)}`;
+      }
+
       /* ===================================================================
-       * 4. 工具交互：Toast、复制、吸顶高度、弹窗滚动锁定
+       * 4. 工具交互：Toast、剪贴板复制、吸顶高度与弹窗背景滚动锁定
        * =================================================================== */
       function showToast(msg) {
         const el = document.getElementById('toastBox');
@@ -2567,8 +2574,8 @@
             showToast(successMsg || ('已复制：' + text));
             return;
           }
-        } catch (e) {
-          // 降级
+        } catch (err) {
+          // 降级处理
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text)
@@ -2607,7 +2614,7 @@
       }
 
       /* ===================================================================
-       * 5. 仪表盘统计与参数同步
+       * 5. 仪表盘 KPI、进度条与开关文案同步
        * =================================================================== */
       function updateHeaderStats() {
         const tab2Days = getTab2Days();
@@ -2636,8 +2643,8 @@
         document.getElementById('heroDateRange').textContent = `📅 ${startInfo.full} → ${endInfo.md}（${allDays.length}天）`;
         document.getElementById('heroTotalDays').textContent = `${allDays.length} 天`;
         document.getElementById('heroDaysBreak').textContent = state.includeMidline
-          ? '13天南下直抵海口 + 9天环岛 + 2天中线'
-          : '13天南下直抵海口 + 9天海南环岛';
+          ? '13天南下直抵海口 + 9天环岛旅游公路 + 2天中线'
+          : '13天南下直抵海口 + 9天环岛旅游公路';
         document.getElementById('heroTotalKm').textContent = `${totalKm.toLocaleString()} km`;
         document.getElementById('heroSegKmNote').textContent = `南下 ${tab1Km.toLocaleString()} · 海南 ${tab2Km.toLocaleString()}`;
         document.getElementById('heroFuelVal').textContent = `¥${estFuel.toLocaleString()}`;
@@ -2656,7 +2663,7 @@
 
         document.getElementById('tab1KmBadge').textContent = `${tab1Km.toLocaleString()} km · ${TAB1_DAYS.length} 天`;
         document.getElementById('tab2KmBadge').textContent = `${tab2Km.toLocaleString()} km · ${tab2Days.length} 天`;
-        document.getElementById('tab2BtnSub').textContent = state.includeMidline ? '11天(含中线) · 秀英托运' : '9天逆时针 · 秀英托运';
+        document.getElementById('tab2BtnSub').textContent = state.includeMidline ? '11天(含中线) · 31个打卡点' : '9天逆时针 · 31个打卡点';
         document.getElementById('tab2AllPill').textContent = `全部 (${tab2Days.length})`;
 
         document.getElementById('tabBadge-tab1').textContent = `${done1}/${TAB1_DAYS.length}`;
@@ -2672,7 +2679,7 @@
       }
 
       /* ===================================================================
-       * 6. 渲染柱状图 & 逐日卡片
+       * 6. 渲染柱状图 & 逐日行程卡片
        * =================================================================== */
       function renderBarChart(tabKey) {
         const container = document.getElementById('chart-' + tabKey);
@@ -2742,6 +2749,22 @@
             warnHtml = `<div class="warn-box ${cls}">${escapeHtml(d.warn)}</div>`;
           }
 
+          let poisHtml = '';
+          if (Array.isArray(d.pois) && d.pois.length) {
+            const chips = d.pois.map((poi, idx) =>
+              `<a href="${buildPoiAmapUrl(poi)}" target="_blank" rel="noopener noreferrer" class="poi-chip" title="高德地图搜索：${escapeHtml(poi)}"><span class="poi-chip-num">${idx + 1}.</span><span>${escapeHtml(poi)}</span></a>`
+            ).join('');
+            poisHtml = `
+              <div class="poi-box">
+                <div class="poi-box-title">
+                  <span>📍 环岛旅游公路打卡点（点击直跳高德搜索）</span>
+                  <span>${d.pois.length} 处</span>
+                </div>
+                <div class="poi-tags">${chips}</div>
+              </div>
+            `;
+          }
+
           card.innerHTML = `
             <div class="day-head">
               <div class="day-head-left">
@@ -2765,6 +2788,7 @@
             </div>
             <div class="day-body">
               <p class="day-desc">${escapeHtml(d.desc)}</p>
+              ${poisHtml}
               ${d.campTip ? `<div class="camp-box">⛺ <strong>露营 / 落脚建议：</strong>${escapeHtml(d.campTip)}</div>` : ''}
               ${warnHtml}
               ${hasNote ? `<div class="note-preview">📝 ${escapeHtml(noteEntry.text)}</div>` : ''}
@@ -2792,17 +2816,18 @@
             renderDayList(tabKey);
           });
 
-          // 折叠/展开
+          // 折叠 / 展开详情
           card.querySelector('.day-head').addEventListener('click', () => {
             card.classList.toggle('is-collapsed');
           });
 
-          // 复制行程
+          // 复制行程（含环岛打卡点序列）
           card.querySelector('.copy-route-btn').addEventListener('click', () => {
-            copyText(`${d.id}（${dateInfo.label}）${d.route}：${d.desc}`, `已复制 ${d.id} 行程`);
+            const poiSuffix = (Array.isArray(d.pois) && d.pois.length) ? `｜打卡点：${d.pois.join(' → ')}` : '';
+            copyText(`${d.id}（${dateInfo.label}）${d.route}：${d.desc}${poiSuffix}`, `已复制 ${d.id} 行程`);
           });
 
-          // 随记：使用 DOM .value 安全赋值（支持 < & " 等任意字符）
+          // 随记编辑：显式通过 DOM .value 赋值，安全支持任意特殊字符
           const toggleBtn = card.querySelector('.note-toggle-btn');
           const editor = card.querySelector('.note-editor');
           const textInput = card.querySelector('.note-input');
@@ -2837,7 +2862,7 @@
       }
 
       /* ===================================================================
-       * 7. 渲染装备清单 & 记账本
+       * 7. 渲染 19 项装备清单
        * =================================================================== */
       function renderGear() {
         const grid = document.getElementById('gearGrid');
@@ -2946,7 +2971,7 @@
       }
 
       /* ===================================================================
-       * 9. 地图全屏缩放弹窗
+       * 9. 地图全屏缩放弹窗（75%–250%）
        * =================================================================== */
       const mapModal = document.getElementById('mapModal');
       const mapModalBody = document.getElementById('mapModalBody');
@@ -2976,7 +3001,7 @@
       }
 
       /* ===================================================================
-       * 10. 事件绑定与初始化
+       * 10. 事件绑定与首次初始化
        * =================================================================== */
       document.addEventListener('DOMContentLoaded', () => {
         syncStickyHeight();
@@ -2987,7 +3012,7 @@
         syncDock();
         window.addEventListener('scroll', syncDock, { passive: true });
 
-        // 参数输入框
+        // 参数输入联动
         syncInputsFromState();
         document.getElementById('cfgStartDate').addEventListener('change', e => {
           state.startDate = e.target.value || '2026-12-01';
@@ -3068,7 +3093,7 @@
           });
         });
 
-        // 重置全部打卡（同步复位筛选状态）
+        // 重置全部打卡（同步复位两段筛选状态为全部）
         document.getElementById('resetBtn').addEventListener('click', () => {
           openConfirm(
             '重置全部打卡进度',
@@ -3084,7 +3109,7 @@
           );
         });
 
-        // JSON 导出/导入
+        // JSON 备份导出与导入恢复
         document.getElementById('exportJsonBtn').addEventListener('click', () => {
           try {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -3097,7 +3122,7 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showToast('JSON 备份已导出');
-          } catch (e) {
+          } catch (err) {
             showToast('当前环境不支持直接下载');
           }
         });
@@ -3135,7 +3160,7 @@
           });
         });
 
-        // 地图放大弹窗
+        // 地图全屏放大弹窗
         document.querySelectorAll('.svg-box').forEach(box => {
           box.addEventListener('click', () => {
             const svg = box.querySelector('svg');
@@ -3148,7 +3173,7 @@
         document.getElementById('closeMapModalBtn').addEventListener('click', closeMapModal);
         mapModal.addEventListener('click', e => { if (e.target === mapModal) closeMapModal(); });
 
-        // 确认弹窗与 Esc
+        // 确认弹窗与 Esc 快捷键
         document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
         document.getElementById('confirmOkBtn').addEventListener('click', () => {
           const fn = pendingConfirmAction;
@@ -3165,13 +3190,13 @@
           }
         });
 
-        // 悬浮快捷条
+        // 底部悬浮快捷条
         document.getElementById('jumpNextUndoneBtn').addEventListener('click', jumpToNextUndone);
         document.getElementById('scrollTopBtn').addEventListener('click', () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // 首次渲染
+        // 首次初始化渲染
         switchTab(state.activeTab, false);
         renderAll();
       });
